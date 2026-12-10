@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#8b3f13"><meta name="description" content="प. पू. राणे महाराज आरती संग्रह">
+<title>प. पू. राणे महाराज आरती...!</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--saffron:#8b3f13;--gold:#d9a441;--paper:#fffaf0}*{box-sizing:border-box}body{margin:0;background:#f4ead8;color:#332316;font-family:"Noto Sans Devanagari","Kohinoor Devanagari",sans-serif}.top{position:sticky;top:0;z-index:5;background:var(--saffron);color:white;padding:13px 12px;text-align:center;box-shadow:0 2px 8px #0003}.top h1{font-size:19px;margin:0;font-weight:800}.top small{display:block;margin-top:3px;color:#ffe8b5}.tools{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;background:#f4ead8;position:sticky;top:61px;z-index:4}.btn{border:0;border-radius:22px;background:var(--saffron);color:white;padding:10px 15px;font-size:15px;font-weight:700}.btn:disabled{opacity:.35}.counter{font-weight:700;min-width:75px;text-align:center}.viewer{max-width:850px;margin:0 auto;padding:4px 10px 20px}.page{display:block;width:100%;height:auto;background:white;box-shadow:0 3px 16px #53351e30;border-radius:3px;touch-action:pan-y}.hint{text-align:center;font-size:12px;color:#765b43;padding:8px}.bottom{position:sticky;bottom:0;background:#fffaf0ee;border-top:1px solid #e4d2b5;padding:9px;display:flex;gap:8px;justify-content:center;z-index:5}.bottom .btn{min-width:112px}.jump{width:64px;border:1px solid #b99a70;border-radius:18px;text-align:center;font-size:15px;background:white;color:#332316}.footer{text-align:center;font-size:12px;color:#765b43;padding:10px}.install-wrap{text-align:center;padding:0 10px 12px}.install-btn{border:1px solid #8b3f13;border-radius:22px;background:#fffaf0;color:#8b3f13;padding:10px 16px;font-size:14px;font-weight:800}
+</style>
+</head><body>
+<header class="top"><h1>॥ श्री राणे महाराज प्रसन्न ॥</h1><small>प. पू. राणे महाराज आरती...!</small></header>
+<div class="tools"><button class="btn" id="prevTop">← मागील</button><span class="counter" id="count">पान १ / १३</span><button class="btn" id="nextTop">पुढील →</button></div>
+<main class="viewer"><img id="page" class="page" src="pages/page-01.jpg" alt="आरती पुस्तकाचे पान १"><div class="hint">पान बदलण्यासाठी बटणे वापरा किंवा फोटोवर डावीकडे / उजवीकडे स्वाइप करा.</div></main>
+<div class="bottom"><button class="btn" id="prev">मागील पान</button><input class="jump" id="jump" type="number" min="1" max="13" value="1" aria-label="पान क्रमांक"><button class="btn" id="go">जा</button><button class="btn" id="next">पुढील पान</button></div>
+<div class="install-wrap"><button class="install-btn" id="installBtn" hidden>＋ मोबाईलमध्ये App इंस्टॉल करा</button></div>
+<div class="footer">एकदा इंस्टॉल केल्यानंतर इंटरनेटशिवाय वापरता येणारे आरती पुस्तक</div>
+<script>
+const total=13;let current=1;const img=document.getElementById('page'),count=document.getElementById('count'),jump=document.getElementById('jump');
+function show(n){current=Math.max(1,Math.min(total,n));img.src=`pages/page-${String(current).padStart(2,'0')}.jpg`;img.alt=`आरती पुस्तकाचे पान ${current}`;count.textContent=`पान ${current} / ${total}`;jump.value=current;['prev','prevTop'].forEach(id=>document.getElementById(id).disabled=current===1);['next','nextTop'].forEach(id=>document.getElementById(id).disabled=current===total);window.scrollTo({top:0,behavior:'smooth'});}
+['prev','prevTop'].forEach(id=>document.getElementById(id).addEventListener('click',()=>show(current-1)));
+['next','nextTop'].forEach(id=>document.getElementById(id).addEventListener('click',()=>show(current+1)));
+document.getElementById('go').addEventListener('click',()=>show(Number(jump.value)||1));jump.addEventListener('keydown',e=>{if(e.key==='Enter')show(Number(jump.value)||1)});
+let startX=0;img.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});img.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65)show(current+(dx<0?1:-1))},{passive:true});show(1);
+let installPrompt=null;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
+window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
