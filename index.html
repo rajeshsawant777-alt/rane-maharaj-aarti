@@ -30,3 +30,4 @@ installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPr
 window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
+
