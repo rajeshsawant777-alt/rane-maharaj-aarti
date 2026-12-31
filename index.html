@@ -13,20 +13,20 @@
 </head><body>
 <header class="top"><h1>॥ श्री राणे महाराज प्रसन्न ॥</h1><small>प. पू. राणे महाराज आरती...!</small></header>
 <div class="tools"><button class="btn" id="prevTop">← मागील</button><span class="counter" id="count">पान १ / १३</span><button class="btn" id="nextTop">पुढील →</button></div>
-<main class="viewer"><img id="page" class="page" src="pages/page-01.jpg" alt="आरती पुस्तकाचे पान १"><div class="hint">पान बदलण्यासाठी बटणे वापरा किंवा फोटोवर डावीकडे / उजवीकडे स्वाइप करा.</div></main>
+<main class="viewer"><img id="page" class="page" src="page-01.jpg" alt="आरती पुस्तकाचे पान १"><div class="hint">पान बदलण्यासाठी बटणे वापरा किंवा फोटोवर डावीकडे / उजवीकडे स्वाइप करा.</div></main>
 <div class="bottom"><button class="btn" id="prev">मागील पान</button><input class="jump" id="jump" type="number" min="1" max="13" value="1" aria-label="पान क्रमांक"><button class="btn" id="go">जा</button><button class="btn" id="next">पुढील पान</button></div>
 <div class="install-wrap"><button class="install-btn" id="installBtn" hidden>＋ मोबाईलमध्ये App इंस्टॉल करा</button></div>
 <div class="footer">एकदा इंस्टॉल केल्यानंतर इंटरनेटशिवाय वापरता येणारे आरती पुस्तक</div>
 <script>
 const total=13;let current=1;const img=document.getElementById('page'),count=document.getElementById('count'),jump=document.getElementById('jump');
-function show(n){current=Math.max(1,Math.min(total,n));img.src=`pages/page-${String(current).padStart(2,'0')}.jpg`;img.alt=`आरती पुस्तकाचे पान ${current}`;count.textContent=`पान ${current} / ${total}`;jump.value=current;['prev','prevTop'].forEach(id=>document.getElementById(id).disabled=current===1);['next','nextTop'].forEach(id=>document.getElementById(id).disabled=current===total);window.scrollTo({top:0,behavior:'smooth'});}
+function show(n){current=Math.max(1,Math.min(total,n));img.src=`page-${String(current).padStart(2,'0')}.jpg`;img.alt=`आरती पुस्तकाचे पान ${current}`;count.textContent=`पान ${current} / ${total}`;jump.value=current;['prev','prevTop'].forEach(id=>document.getElementById(id).disabled=current===1);['next','nextTop'].forEach(id=>document.getElementById(id).disabled=current===total);window.scrollTo({top:0,behavior:'smooth'});}
 ['prev','prevTop'].forEach(id=>document.getElementById(id).addEventListener('click',()=>show(current-1)));
 ['next','nextTop'].forEach(id=>document.getElementById(id).addEventListener('click',()=>show(current+1)));
 document.getElementById('go').addEventListener('click',()=>show(Number(jump.value)||1));jump.addEventListener('keydown',e=>{if(e.key==='Enter')show(Number(jump.value)||1)});
 let startX=0;img.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});img.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65)show(current+(dx<0?1:-1))},{passive:true});show(1);
 let installPrompt=null;const installBtn=document.getElementById('installBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false;});
-installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
+installBtn.addEventListener('click',async()=>⁶{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
 window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
