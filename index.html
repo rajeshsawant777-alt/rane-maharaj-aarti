@@ -26,7 +26,7 @@ document.getElementById('go').addEventListener('click',()=>show(Number(jump.valu
 let startX=0;img.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});img.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>65)show(current+(dx<0?1:-1))},{passive:true});show(1);
 let installPrompt=null;const installBtn=document.getElementById('installBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false;});
-installBtn.addEventListener('click',async()=>⁶{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
+installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
 window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
